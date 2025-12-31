@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeerPoint Tutoring | Master Math with Confidence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            scroll-behavior: smooth;
+        }
+        .text-accent { color: #d4a853; }
+        .bg-accent { background-color: #d4a853; }
+        .border-accent { border-color: #d4a853; }
+        .hover-accent:hover { background-color: #e5bc6a; }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #d4a853 0%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-blur {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(212, 168, 83, 0.08);
+            filter: blur(100px);
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        [x-cloak] { display: none !important; }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #d4a853;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body x-data="{ 
+    currentPage: 'home', 
+    mobileMenu: false,
+    selectedTutor: 'Ethan',
+    selectedSubject: 'Algebra 1',
+    scrolled: false,
+    navigate(page) {
+        this.currentPage = page;
+        this.mobileMenu = false;
+        window.scrollTo(0, 0);
+        this.$nextTick(() => { lucide.createIcons(); });
+    },
+    get bookingLink() {
+        if (this.selectedTutor === 'Ethan') {
+            if (this.selectedSubject === 'Algebra 1') return 'https://www.signupgenius.com/go/10C044DA9A62DA2F4CE9-61366640-algebra';
+            if (this.selectedSubject === 'Algebra 2') return 'https://www.signupgenius.com/go/10C044DA9A62DA2F4CE9-61366684-algebra';
+            if (this.selectedSubject === 'SAT Math') return 'https://www.signupgenius.com/go/10C044DA9A62DA2F4CE9-61388154-satmath';
+        }
+        if (this.selectedTutor === 'Arhaan') {
+            if (this.selectedSubject === 'Algebra 1') return 'https://www.signupgenius.com/go/10C044EACA62AA5FAC43-61397388-algebra#/';
+            if (this.selectedSubject === 'Algebra 2') return 'https://www.signupgenius.com/go/10C044EACA62AA5FAC43-61397396-algebra#/';
+        }
+        return 'https://www.signupgenius.com';
+    }
+}" @scroll.window="scrolled = (window.pageYOffset > 20)" x-init="lucide.createIcons()">
+
+    <!-- Navigation -->
+    <nav :class="scrolled ? 'bg-black/90 backdrop-blur-md border-b border-white/10' : 'bg-transparent'" 
+         class="fixed top-0 w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center cursor-pointer" @click="navigate('home')">
+                    <div class="w-10 h-10 bg-accent rounded-lg flex items-center justify-center mr-3 shadow-lg shadow-accent/20">
+                        <i data-lucide="graduation-cap" class="text-black w-6 h-6"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight uppercase letter-spacing-2">PeerPoint</span>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-10">
+                    <button @click="navigate('home')" :class="currentPage === 'home' ? 'text-accent' : 'text-gray-400 hover:text-white'" class="nav-link font-medium">Home</button>
+                    <button @click="navigate('info')" :class="currentPage === 'info' ? 'text-accent' : 'text-gray-400 hover:text-white'" class="nav-link font-medium">Programs</button>
+                    <button @click="navigate('payment')" :class="currentPage === 'payment' ? 'text-accent' : 'text-gray-400 hover:text-white'" class="nav-link font-medium">Pricing</button>
+                    <button @click="navigate('book')" class="bg-accent text-black px-7 py-2.5 rounded-full font-bold hover-accent transition-all shadow-xl shadow-accent/10">Book Now</button>
+                </div>
+
+                <div class="md:hidden">
+                    <button @click="mobileMenu = !mobileMenu" class="text-gray-400">
+                        <i data-lucide="menu" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20">
+
+        <!-- HOME PAGE -->
+        <div x-show="currentPage === 'home'" x-transition:enter="transition duration-500" x-transition:enter-start="opacity-0 translate-y-4">
+            <!-- Hero Section -->
+            <section class="relative min-h-[80vh] flex items-center px-6">
+                <div class="hero-blur top-20 left-10"></div>
+                <div class="hero-blur bottom-20 right-10"></div>
+                <div class="max-w-4xl mx-auto text-center relative z-10">
+                    <h1 class="text-6xl md:text-8xl font-black mb-8 leading-tight tracking-tighter">
+                        Unlock Your <br><span class="gradient-text">Math Potential</span>
+                    </h1>
+                    <p class="text-gray-400 text-xl md:text-2xl max-w-2xl mx-auto mb-12 font-light">
+                        Personalized tutoring for Algebra and SAT Math. We don't just teach formulas—we build confidence and mastery.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-6">
+                        <button @click="navigate('book')" class="bg-accent text-black px-10 py-5 rounded-full font-bold text-lg hover-accent transition-all transform hover:scale-105">Start Learning</button>
+                        <button @click="navigate('info')" class="border border-white/20 hover:bg-white/5 px-10 py-5 rounded-full font-bold text-lg transition-all">View Programs</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Who This Is For Section -->
+            <section class="py-24 px-6 bg-neutral-900/30">
+                <div class="max-w-5xl mx-auto">
+                    <div class="text-center mb-16">
+                        <span class="text-accent font-bold uppercase tracking-[0.2em] text-sm mb-4 block">Our Focus</span>
+                        <h2 class="text-4xl md:text-5xl font-black">Who is this for?</h2>
+                        <div class="h-1.5 w-16 bg-accent mx-auto mt-6 rounded-full"></div>
+                    </div>
+
+                    <div class="bg-black/40 border border-white/5 rounded-[3rem] p-8 md:p-12 text-center">
+                        <p class="text-2xl md:text-3xl font-medium text-gray-300 mb-6 leading-relaxed">
+                            PeerPoint is designed specifically for students currently taking:
+                        </p>
+                        
+                        <!-- Subjects Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                            <div class="bg-neutral-800/50 p-6 rounded-3xl border border-white/5 hover:border-accent/30 transition-all group">
+                                <div class="w-12 h-12 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="variable" class="text-accent w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-lg font-bold">Algebra 1</h3>
+                            </div>
+                            
+                            <div class="bg-neutral-800/50 p-6 rounded-3xl border border-white/5 hover:border-accent/30 transition-all group">
+                                <div class="w-12 h-12 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="calculator" class="text-accent w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-lg font-bold">Algebra 2</h3>
+                            </div>
+                            
+                            <div class="bg-neutral-800/50 p-6 rounded-3xl border border-white/5 hover:border-accent/30 transition-all group">
+                                <div class="w-12 h-12 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="shapes" class="text-accent w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-lg font-bold">Geometry</h3>
+                            </div>
+                        </div>
+
+                        <!-- Extra Description -->
+                        <div class="pt-10 border-t border-white/10 max-w-2xl mx-auto">
+                            <p class="text-xl md:text-2xl font-medium text-white leading-relaxed">
+                                Students looking for personalized, one-on-one tutoring that's friendly, supportive, and pressure-free.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- INFO PAGE -->
+        <div x-show="currentPage === 'info'" x-transition class="px-6 py-16">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-20">
+                    <h1 class="text-5xl font-extrabold mb-4">Tutoring Programs</h1>
+                    <div class="h-1.5 w-24 bg-accent mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid gap-12">
+                    <!-- Algebra 1 -->
+                    <div class="bg-neutral-900/50 border border-white/5 rounded-[2.5rem] p-10 flex flex-col md:flex-row gap-10 items-center">
+                        <div class="md:w-1/3">
+                            <div class="bg-neutral-800 w-24 h-24 rounded-3xl flex items-center justify-center mb-6">
+                                <i data-lucide="variable" class="text-accent w-12 h-12"></i>
+                            </div>
+                            <h2 class="text-3xl font-bold mb-2">Algebra 1</h2>
+                            <span class="text-accent text-xs font-bold uppercase tracking-widest">Flexible Curriculum</span>
+                        </div>
+                        <div class="md:w-2/3">
+                            <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+                                There is no set course—this is completely flexible tutoring tailored to your needs. Start with one free 35-45 minute baseline session, then continue as needed based on your goals, challenges, and preferences.
+                            </p>
+                            <h4 class="text-accent text-xs font-bold uppercase tracking-widest mb-3">Topics:</h4>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="bg-black/40 border border-white/10 px-4 py-2 rounded-full text-sm">Linear equations & inequalities</span>
+                                <span class="bg-black/40 border border-white/10 px-4 py-2 rounded-full text-sm">Graphing & slope</span>
+                                <span class="bg-black/40 border border-white/10 px-4 py-2 rounded-full text-sm">Systems of equations</span>
+                                <span class="bg-black/40 border border-white/10 px-4 py-2 rounded-full text-sm">Polynomials & factoring</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Algebra 2 -->
+                    <div class="bg-neutral-900/50 border border-white/5 rounded-[2.5rem] p-10 flex flex-col md:flex-row gap-10 items-center">
+                        <div class="md:w-1/3 order-1 md:order-2">
+                            <div class="bg-neutral-800 w-24 h-24 rounded-3xl flex items-center justify-center mb-6">
+                                <i data-lucide="calculator" class="text-accent w-12 h-12"></i>
+                            </div>
+                            <h2 class="text-3xl font-bold mb-2">Algebra 2</h2>
+                            <span class="text-accent text-xs font-bold uppercase tracking-widest">Personalized Focus</span>
+                        </div>
+                        <div class="md:w-2/3 order-2 md:order-1">
+                            <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+                                Flexible tutoring with no fixed curriculum. Begin with one free 35-45 minute baseline session, then work on what matters to you—homework help, test prep, or mastering specific concepts.
+                            </p>
+                            <h4 class="text-accent text-xs font-bold uppercase tracking-widest mb-3">Topics:</h4>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="bg-black/40 border border-white/10 px-4 py-2 rounded-full text-sm">Logarithms & exponentials</span>
+                                <span class="bg-black/40 border border-white/10 px-4 py-2 rounded-full text-sm">Polynomial functions</span>
+                                <span class="bg-black/40 border border-white/10 px-4 py-2 rounded-full text-sm">Rational expressions</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SAT Math -->
+                    <div class="bg-neutral-900 border border-accent/20 rounded-[2.5rem] p-10 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-accent text-black px-6 py-2 rounded-bl-3xl font-bold text-sm">
+                            Ethan Exclusive
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-10 items-center">
+                            <div class="md:w-1/3">
+                                <h2 class="text-3xl font-bold mb-4">SAT Math Prep</h2>
+                                <p class="text-gray-400 text-sm mb-6 uppercase tracking-widest font-bold">Structured but not highly structured</p>
+                                <ul class="space-y-3 text-sm text-gray-400">
+                                    <li class="flex items-center gap-3"><i data-lucide="check-circle" class="text-accent w-5 h-5"></i> 5-session program</li>
+                                    <li class="flex items-center gap-3"><i data-lucide="check-circle" class="text-accent w-5 h-5"></i> 50-55 minute meetings</li>
+                                    <li class="flex items-center gap-3"><i data-lucide="check-circle" class="text-accent w-5 h-5"></i> Weekly sessions only</li>
+                                </ul>
+                            </div>
+                            <div class="md:w-2/3">
+                                <p class="text-gray-200 text-lg mb-6">
+                                    A structured but not highly structured 5-session program covering all major SAT Math domains with proven strategies.
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div class="bg-black/60 p-4 rounded-2xl border border-white/5 text-sm">Heart of Algebra</div>
+                                    <div class="bg-black/60 p-4 rounded-2xl border border-white/5 text-sm">Problem Solving & Data Analysis</div>
+                                    <div class="bg-black/60 p-4 rounded-2xl border border-white/5 text-sm">Passport to Advanced Math</div>
+                                    <div class="bg-black/60 p-4 rounded-2xl border border-white/5 text-sm">Geometry and Trigonometry</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EXPECT SECTION -->
+                <div class="mt-32">
+                    <h2 class="text-4xl font-bold text-center mb-16">What to Expect</h2>
+                    <div class="flex flex-col md:flex-row justify-center items-stretch gap-10 max-w-5xl mx-auto">
+                        <div class="flex-1 text-center bg-neutral-900/40 p-10 rounded-[2rem] border border-white/5">
+                            <div class="bg-accent/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-8">
+                                <i data-lucide="video" class="text-accent w-10 h-10"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-4">1-on-1 Meet</h3>
+                            <p class="text-gray-500">Personalized sessions via Google Meet focused entirely on your needs.</p>
+                        </div>
+                        <div class="flex-1 text-center bg-neutral-900/40 p-10 rounded-[2rem] border border-white/5">
+                            <div class="bg-accent/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-8">
+                                <i data-lucide="pen-tool" class="text-accent w-10 h-10"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-4">Digital Board</h3>
+                            <p class="text-gray-500">Interactive whiteboard tools to visualize complex mathematical concepts.</p>
+                        </div>
+                        <div class="flex-1 text-center bg-neutral-900/40 p-10 rounded-[2rem] border border-white/5">
+                            <div class="bg-accent/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-8">
+                                <i data-lucide="calendar" class="text-accent w-10 h-10"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-4">Weekly Review</h3>
+                            <p class="text-gray-500">Regular check-ins to track progress and reinforce previous learnings.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAYMENT PAGE -->
+        <div x-show="currentPage === 'payment'" x-transition class="px-6 py-16">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl font-extrabold mb-4">Simple Pricing</h1>
+                    <p class="text-gray-400 text-xl">High-quality tutoring at an accessible rate.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-10 items-start">
+                    <!-- Rate Card -->
+                    <div class="bg-neutral-900 border border-white/10 rounded-[3rem] p-10 text-left">
+                        <span class="text-accent font-bold uppercase tracking-widest text-xs mb-4 block">Standard Rate</span>
+                        <span class="text-gray-500 text-2xl line-through block mb-1">$30</span>
+                        <div class="flex items-baseline gap-1 mb-8">
+                            <span class="text-6xl font-black">$20</span>
+                            <span class="text-gray-500">/session</span>
+                        </div>
+                        <ul class="space-y-4 mb-10 text-gray-300">
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="text-accent w-5 h-5"></i> 50-55 Minute Sessions</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="text-accent w-5 h-5"></i> Personalized Lesson Plans</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="text-accent w-5 h-5"></i> Direct Email Support</li>
+                        </ul>
+                    </div>
+
+                    <!-- Payment Process -->
+                    <div class="bg-neutral-900 border-2 border-accent rounded-[3rem] p-10 shadow-2xl shadow-accent/10">
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mb-6">
+                                <i data-lucide="mail" class="text-accent w-10 h-10"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4">How to Pay</h3>
+                            <div class="space-y-6 text-gray-400">
+                                <p class="text-lg">
+                                    When you start tutoring after your <span class="text-white font-semibold">baseline session</span>, you will be contacted via email with detailed instructions on how to pay.
+                                </p>
+                                <div class="bg-black/40 p-6 rounded-2xl border border-white/5 space-y-4">
+                                    <div class="flex items-start gap-4 text-left">
+                                        <div class="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center shrink-0 mt-1">
+                                            <span class="text-accent font-bold">1</span>
+                                        </div>
+                                        <p class="text-sm">Complete your free baseline session.</p>
+                                    </div>
+                                    <div class="flex items-start gap-4 text-left">
+                                        <div class="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center shrink-0 mt-1">
+                                            <span class="text-accent font-bold">2</span>
+                                        </div>
+                                        <p class="text-sm">Receive a follow-up email from your tutor.</p>
+                                    </div>
+                                    <div class="flex items-start gap-4 text-left">
+                                        <div class="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center shrink-0 mt-1">
+                                            <span class="text-accent font-bold">3</span>
+                                        </div>
+                                        <p class="text-sm">Pay securely via PayPal using the provided instructions.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-center gap-3 w-full border-2 border-dashed border-white/10 text-gray-500 py-4 rounded-2xl font-bold cursor-default">
+                                    <img src="https://www.paypalobjects.com/webstatic/mktg/logo/pp_cc_mark_37x23.jpg" alt="PayPal" class="h-5 opacity-40">
+                                    <span>PayPal Accepted</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOOK PAGE -->
+        <div x-show="currentPage === 'book'" x-transition class="px-6 py-16">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h1 class="text-4xl font-extrabold mb-4">Schedule Your Session</h1>
+                    <p class="text-gray-400">Choose your tutor and subject to get started.</p>
+                </div>
+
+                <div class="bg-neutral-900 rounded-[3rem] p-10 border border-white/5">
+                    <div class="grid md:grid-cols-2 gap-10">
+                        <div class="space-y-8">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">1. Choose Tutor</label>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <button @click="selectedTutor = 'Ethan'" :class="selectedTutor === 'Ethan' ? 'bg-accent text-black' : 'bg-neutral-800 text-white'" class="py-4 rounded-2xl font-bold transition-all">Ethan</button>
+                                    <button @click="selectedTutor = 'Arhaan'; if(selectedSubject === 'SAT Math') selectedSubject = 'Algebra 1'" :class="selectedTutor === 'Arhaan' ? 'bg-accent text-black' : 'bg-neutral-800 text-white'" class="py-4 rounded-2xl font-bold transition-all">Arhaan</button>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">2. Select Subject</label>
+                                <div class="space-y-3">
+                                    <button @click="selectedSubject = 'Algebra 1'" :class="selectedSubject === 'Algebra 1' ? 'border-accent text-accent' : 'border-neutral-800 text-gray-400'" class="w-full text-left p-4 rounded-2xl border-2 font-bold transition-all">Algebra 1</button>
+                                    <button @click="selectedSubject = 'Algebra 2'" :class="selectedSubject === 'Algebra 2' ? 'border-accent text-accent' : 'border-neutral-800 text-gray-400'" class="w-full text-left p-4 rounded-2xl border-2 font-bold transition-all">Algebra 2</button>
+                                    <button x-show="selectedTutor === 'Ethan'" @click="selectedSubject = 'SAT Math'" :class="selectedSubject === 'SAT Math' ? 'border-accent text-accent' : 'border-neutral-800 text-gray-400'" class="w-full text-left p-4 rounded-2xl border-2 font-bold transition-all">SAT Math Prep</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-neutral-800/50 rounded-[2rem] p-8 flex flex-col justify-center text-center">
+                            <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="external-link" class="text-accent w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Book via SignUpGenius</h3>
+                            <p class="text-gray-400 text-sm mb-8">Secure your time slot on our official booking calendar.</p>
+                            <a :href="bookingLink" target="_blank" class="bg-accent text-black py-4 rounded-2xl font-bold hover-accent shadow-xl shadow-accent/10 block text-center">Open Calendar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="mt-24 py-16 px-6 bg-neutral-900 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div>
+                <div class="flex items-center mb-4">
+                    <div class="w-8 h-8 bg-accent rounded flex items-center justify-center mr-3">
+                        <i data-lucide="graduation-cap" class="text-black w-5 h-5"></i>
+                    </div>
+                    <span class="text-lg font-bold tracking-tight">PeerPoint</span>
+                </div>
+                <p class="text-gray-500 text-sm">Professional math tutoring for a modern world.</p>
+            </div>
+            <div class="flex gap-10 text-sm text-gray-400">
+                <button @click="navigate('home')">Home</button>
+                <button @click="navigate('info')">Programs</button>
+                <button @click="navigate('payment')">Pricing</button>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
